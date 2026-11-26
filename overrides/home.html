@@ -1,5 +1,30 @@
 {% extends "main.html" %}
 
+{% block styles %}
+{{ super() }}
+<style scoped>
+  .md-typeset .lumi-links {
+    >ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+      padding: .5rem 0;
+      margin: 0 !important;
+
+      >li { margin: .5rem; }
+    }
+  }
+  .md-typeset .grid.cards {
+    grid-gap: .5rem;
+
+    :has(>.lumi-links) {
+      padding: 0;
+    }
+  }
+</style>
+{% endblock styles %}
+
 {% block content %}
 {{ page.content }}
 {% endblock content %}
