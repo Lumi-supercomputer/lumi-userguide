@@ -8,6 +8,24 @@
   line-height: 3;
 }
 
+.md-header__topic .hidden-lumi {
+  display: none;
+}
+
+@media screen and (max-width: 76.2344em) {
+  .md-header__topic .hidden-lumi {
+    display: inline;
+  }
+
+  .md-nav .md-nav__title[for=__drawer] .md-logo {
+    width: 2.5rem;
+
+    >img[alt=logo] {
+      object-position: 0 40%;
+    }
+  }
+}
+
 @media screen and (min-width: 60em) {
   [data-md-toggle="search"]:not(:checked)~.md-header .md-search__form {
     box-shadow: none;

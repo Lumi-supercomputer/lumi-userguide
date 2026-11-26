@@ -18,20 +18,45 @@
 
 {% block container %}
 {{ super() }}
-{# Remove LUMI from site_name when shown next to logo #}
+{#
+  Remove LUMI from site_name when shown next to the logo.
+  Note that this script is executed right after super()
+  above is found in the DOM, i.e. there is no event listener.
+
+  See extra.css for handling of '.hidden-lumi'.
+ #}
 <script>
-    Array.from(
-        document.querySelectorAll(
-            [
-                ".md-header__topic:not([data-md-component=header-topic])>.md-ellipsis",
-                ".md-nav__title:has(a[data-md-component=logo])"
-            ].join(",")
-        )
-    ).forEach(node =>
-        Array.from(node.childNodes)
-            .filter(n => n.nodeType === Node.TEXT_NODE)
-            .forEach(n => n.nodeValue = n.nodeValue.replace(/(?<=^\s*)\bLUMI\b/, ""))
-    )
+  const handleTitleElement = (nodeList, templateNode = undefined) => {
+    Array.from(nodeList)
+      .filter(node => node.nodeType === Node.TEXT_NODE)
+      .forEach(node => {
+        node.nodeValue = node.nodeValue.replace(/(?<=^\s*)\bLUMI\b/, "")
+
+        if (typeof templateNode !== "undefined") {
+          node.parentNode.insertBefore(templateNode.cloneNode(true), node)
+        }
+    })
+  }
+
+  const hiddenSpanElement = document.createElement("span")
+  const hiddenTextNode = document.createTextNode("LUMI")
+
+  hiddenSpanElement.appendChild(hiddenTextNode)
+  hiddenSpanElement.classList.add("hidden-lumi")
+
+  const headerTitleElement = document.querySelector(
+    ".md-header__topic:not([data-md-component=header-topic])>.md-ellipsis"
+  )
+  const sidebarTitleElement = document.querySelector(
+    ".md-nav__title:has(a[data-md-component=logo])"
+  )
+
+  if (headerTitleElement) {
+    handleTitleElement(headerTitleElement.childNodes, hiddenSpanElement)
+  }
+  if (sidebarTitleElement) {
+    handleTitleElement(sidebarTitleElement.childNodes)
+  }
 </script>
 {% endblock container %}
 
