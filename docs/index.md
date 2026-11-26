@@ -22,25 +22,16 @@ hide:
 
 </div>
 
-<style scoped>
-  .md-typeset .lumi-links {
-    padding: .1rem;
+<div class="grid cards" markdown>
 
-    >ul {
-      display: flex;
-      justify-content: center;
-      list-style: none;
-    }
-  }
-</style>
-<div markdown class="lumi-links">
+- <div markdown class="lumi-links">
 
-- [:octicons-link-24: LUMI helpdesk](https://lumi-supercomputer.eu/user-support/need-help/){ .md-button .md-button--primary }
-- [:octicons-link-24: LUMI status](https://status.lumi.csc.fi/){ .md-button .md-button--primary }
-- [:octicons-link-24: LUMI events](https://lumi-supercomputer.eu/events/){ .md-button .md-button--primary }
-- [:octicons-link-24: LUMI training materials](https://lumi-supercomputer.github.io/LUMI-training-materials/){ .md-button .md-button--primary }
+    - [:octicons-link-24: LUMI helpdesk](https://lumi-supercomputer.eu/user-support/need-help/){ .md-button .md-button--primary }
+    - [:octicons-link-24: LUMI status](https://status.lumi.csc.fi/){ .md-button .md-button--primary }
+    - [:octicons-link-24: LUMI events](https://lumi-supercomputer.eu/events/){ .md-button .md-button--primary }
+    - [:octicons-link-24: LUMI training materials](https://lumi-supercomputer.github.io/LUMI-training-materials/){ .md-button .md-button--primary }
 
-</div>
+  </div>
 
 <div class="grid cards" markdown style="margin-bottom: 8rem;">
 
