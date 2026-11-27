@@ -80,8 +80,9 @@
 }
 
 [data-md-color-accent=blue] {
-  --md-accent-fg-color: #004e8e;
-  --md-accent-fg-color--transparent: #004e8e1a;
+  --lumi-accent-color: #004e8e;
+  --md-accent-fg-color: var(--lumi-accent-color);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--lumi-accent-color), transparent 90%);
 }
 
 .md-typeset {
@@ -119,6 +120,24 @@
   }
 }
 
+.md-footer:has(.md-footer__inner[hidden]) {
+  background-color: unset;
+}
+
 .md-footer {
-  filter: invert(1)
+  --md-default-fg-color: #fff;
+  --md-default-bg-color: var(--md-accent-fg-color);
+
+  .md-footer-meta {
+    background-color: #000;
+    --md-accent-fg-color: lab(from var(--lumi-accent-color) 66 a b);
+
+    .md-copyright a[rel=license] {
+        color: var(--md-accent-fg-color);
+      }
+
+    img[alt="Creative Commons License"] {
+      vertical-align: sub;
+    }
+  }
 }
