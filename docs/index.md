@@ -9,7 +9,7 @@ hide:
 
 <div class="grid cards" markdown>
 
--   **Welcome to the LUMI supercomputer user guide**
+-   # Welcome to the LUMI supercomputer user guide
 
     ---
 
@@ -18,24 +18,26 @@ hide:
     !!! abstract "You have not connected to LUMI yet?"
         Please visit the first steps section to get started. 
 
-        [:octicons-arrow-right-24: First steps](firststeps/index.md)
+        [:octicons-arrow-right-24: **First steps**](firststeps/index.md)
 
 </div>
 
-<div class="grid cards" markdown>
+<div class="grid cards lumi-links" markdown>
 
-- <div markdown class="lumi-links">
+- ## Essential content on other websites
+
+    ---
 
     - [:octicons-link-24: LUMI helpdesk](https://lumi-supercomputer.eu/user-support/need-help/){ .md-button .md-button--primary }
     - [:octicons-link-24: LUMI status](https://status.lumi.csc.fi/){ .md-button .md-button--primary }
     - [:octicons-link-24: LUMI events](https://lumi-supercomputer.eu/events/){ .md-button .md-button--primary }
     - [:octicons-link-24: LUMI training materials](https://lumi-supercomputer.github.io/LUMI-training-materials/){ .md-button .md-button--primary }
 
-  </div>
+</div>
 
 <div class="grid cards" markdown style="margin-bottom: 8rem;">
 
--   **Discover the LUMI Hardware**
+-   ## Discover the LUMI Hardware
 
     ---
 
@@ -45,7 +47,7 @@ hide:
 
     [:octicons-arrow-right-24: Visualization partition](hardware/lumid.md)
 
--   **Submitting a Job**
+-   ## Submitting a Job
 
     ---
 
@@ -55,7 +57,7 @@ hide:
 
     [:octicons-arrow-right-24: Example CPU jobs](runjobs/scheduled-jobs/lumic-job.md)
 
--   **Storage**
+-   ## Storage
 
     ---
 
@@ -65,7 +67,7 @@ hide:
 
     [:octicons-arrow-right-24: Object storage](storage/lumio/index.md)
 
--   **Software**
+-   ## Software
 
     ---
 
@@ -75,7 +77,7 @@ hide:
 
     [:octicons-arrow-right-24: Spack on LUMI](software/installing/spack.md)
 
--   **Programming Environments**
+-   ## Programming Environments
 
     ---
 
@@ -84,7 +86,7 @@ hide:
     [:octicons-arrow-right-24: Cray libraries](development/libraries/cray-libraries.md)
 
 
--   **Debugging and Profiling**
+-   ## Debugging and Profiling
 
     ---
 
