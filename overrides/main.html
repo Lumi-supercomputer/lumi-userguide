@@ -61,10 +61,8 @@
 {% endblock container %}
 
 {% block footer %}
-{% block disclaimer %}
 {% if config.extra.environment == "preview" %}
 {% include "partials/disclaimer.html" %}
 {% endif %}
-{% endblock disclaimer %}
 {{ super() }}
 {% endblock footer %}

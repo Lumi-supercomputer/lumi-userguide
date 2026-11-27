@@ -1,63 +1,108 @@
-<div id="disclaimer-container" class="md-typeset">
-  <style>
-    :scope {
-      --info-color: #00b8d4;
-      --info-bg-color: #00b8d41a;
-      --danger-color: #ff1744;
-      --font-weight-title: 700;
+<style scoped>
+  #disclaimer-container {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    margin-left: 1rem;
+    max-width: 500px;
+    z-index: 1;
+  }
+  #disclaimer-container > :not(:first-child) {
+    margin-top: .5rem;
+  }
+  .disclaimer {
+    border: 1.5px solid var(--md-admonition-border-color);
+    background-color: var(--md-default-bg-color);
+    transition: scale 125ms;
+    line-height: 1.8;
+    font-size: 0.64rem;
+    display: none;
+  }
+  .disclaimer > .disclaimer-title {
+    position: relative;
+    margin: 0;
+    padding: .4rem .6rem .4rem 2rem;
+    background-color: var(--md-admonition-title-bg-color);
+    font-weight: 700;
+  }
+  .disclaimer.preview {
+    --md-admonition-icon: var(--md-admonition-icon--info);
+    --md-admonition-color: var(--md-admonition-color--info);
+  }
+  .disclaimer > .disclaimer-title:before {
+    content: "";
+    height: 1rem;
+    width: 1rem;
+    background-color: var(--md-admonition-color);
+    -webkit-mask-image: var(--md-admonition-icon);
+    mask-image: var(--md-admonition-icon);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: var(--md-admonition-icon-mask-size);
+    position: absolute;
+    left: .6rem;
+    top: .5rem;
+  }
+  .disclaimer > .disclaimer-content:not(.md-typeset) {
+    font-style: italic;
+    padding: 0 .6rem;
+    color: var(--md-admonition-color--danger);
+  }
+  .disclaimer .button-row {
+    padding: .6rem;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+  .disclaimer .button-row {
+    .close-button {
+      padding: .5em 1em;
+      cursor: pointer;
+      color: var(--md-typeset-color);
+      font-weight: 700;
     }
+    .close-button:hover {
+      color: var(--md-typeset-a-color);
+      text-decoration: underline;
+    }
+  }
 
+  @media screen and (max-width: calc(1rem + 500px)) {
     #disclaimer-container {
-      position: fixed;
-      right: 1rem;
-      bottom: 1rem;
-      z-index: 10;
-      margin: 0 auto;
-      max-width: calc(100vw / 3);
+      right: 0;
+      margin-left: 0;
     }
+  }
 
-    #disclaimer-container > :not(:first-child) {
-      margin-top: .5rem;
-    }
+  @media screen and (max-width: 500px) {
+    #disclaimer-container {
+      bottom: 0;
+      width: 100vw;
 
-    .disclaimer > .disclaimer-content {
-      font-style: italic;
-      margin: 1rem 0 1rem 0;
-      color: var(--md-admonition-color--danger);
+      >.disclaimer {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-left-width: 2px;
+      }
     }
-
-    .disclaimer .button-row {
-      margin: 0 0 .6rem 0;
-      display: flex;
-      flex-direction: row-reverse;
-      justify-content: space-between;
-    }
-
-    .disclaimer .button-row > a {
-      padding: 15px 15px;
-      cursor: pointer;
-    }
-
-    .disclaimer .button-row > a[href] {
-      border: none;
-      padding: 15px 32px;
-      text-align: center;
-      text-decoration: none;
-      display: inline-block;
-      font-weight: var(--font-weight-title);
-      cursor: pointer;
-      color: white;
-      background-color: var(--md-admonition-color);
-    }
-  </style>
-  <div class="disclaimer preview admonition info">
+  }
+</style>
+<div id="disclaimer-container">
+  {% if config.extra.environment == "preview" %}
+  <div class="disclaimer preview admonition info" lang="en">
     <p class="disclaimer-title admonition-title">You are viewing a development build</p>
     <p class="disclaimer-content">The content on this page has not been approved for release.</p>
-    <div class="button-row">
-      <a class="close-button button">Close</a>
-      <a href="https://docs.lumi-supercomputer.eu/">Visit official site</a>
+    <div class="button-row md-typeset">
+      <a class="close-button">Close</a>
+{% if config.extra.official_site_url %}
+      <a class="md-button md-button--primary" href="{{ config.extra.official_site_url }}">Visit official site</a>
+{% endif  %}
     </div>
   </div>
+  {% endif %}
 </div>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
@@ -69,7 +114,7 @@
         return JSON.parse(sessionStorage.getItem(STORAGE_KEY))
       } catch (e) {
         console.error(e)
-        return null
+        return {}
       }
     }
 
@@ -81,10 +126,20 @@
       }
     }
 
+    const updateAcknowledgement = (disclaimerClassName, value) => {
+      const acknowledgedDisclaimers = getAcknowledgedDisclaimers()
+
+      if (acknowledgedDisclaimers) {
+        acknowledgedDisclaimers[disclaimerClassName] = value
+
+        setAcknowledgedDisclaimers(acknowledgedDisclaimers)
+      }
+    }
+
     const populateAcknowledgedDisclaimers = () => {
       if (!getAcknowledgedDisclaimers()) {
         setAcknowledgedDisclaimers({
-          preview: false,
+          preview: false
         })
       }
     }
@@ -92,22 +147,49 @@
     const getDisclaimerElem = className => {
       const containerElem = document.getElementById(CONTAINER_ID)
 
+      // Note: only the first matching element is returned
       return containerElem.querySelector(`.disclaimer.${className}`)
     }
 
-    const hideDisclaimer = disclaimerElem => disclaimerElem.style.scale = 0
-    const showDisclaimer = disclaimerElem => disclaimerElem.style.display = "block"
+    const showDisclaimer = disclaimerElem => {
+      disclaimerElem.style.display = "block"
+    }
+
+    const hideDisclaimer = async disclaimerElem => {
+      const scaleToNothing = [
+        { scale: window.getComputedStyle(disclaimerElem).scale },
+        { scale: 0 },
+      ]
+      const scaleTiming = { duration: 125, fill: "forwards" }
+      const animation = disclaimerElem.animate(scaleToNothing, scaleTiming)
+      animation.oncancel = () => disclaimerElem.style.display = "none"
+
+      await animation.finished
+      animation.commitStyles()
+      animation.cancel()
+    }
+
     const acknowledgeDisclaimer = disclaimerClassName => {
       const disclaimerElem = getDisclaimerElem(disclaimerClassName)
-      const acknowledgedDisclaimers = getAcknowledgedDisclaimers()
-
-      if (acknowledgedDisclaimers) {
-        acknowledgedDisclaimers[disclaimerClassName] = true
-
-        setAcknowledgedDisclaimers(acknowledgedDisclaimers)
-      }
 
       hideDisclaimer(disclaimerElem)
+
+      updateAcknowledgement(disclaimerClassName, true)
+    }
+
+    const initializeDisclaimerControls = className => {
+      const acknowledgedDisclaimers = getAcknowledgedDisclaimers()
+      const disclaimerElem = getDisclaimerElem(className)
+
+      if (disclaimerElem) {
+        const disclaimerCloseButtonElem = disclaimerElem.querySelector(".close-button")
+
+        disclaimerCloseButtonElem.addEventListener("click", event => {
+          event.preventDefault()
+
+          acknowledgeDisclaimer(className)
+        })
+      }
     }
 
     const initializeDisclaimers = () => {
@@ -115,24 +197,15 @@
 
       const acknowledgedDisclaimers = getAcknowledgedDisclaimers()
 
-      if (acknowledgedDisclaimers) {
-        Object.entries(acknowledgedDisclaimers).forEach(([className, acknowledged]) => {
-          const disclaimerElem = getDisclaimerElem(className)
+      Object.entries(acknowledgedDisclaimers).forEach(([className, isAcknowledged]) => {
+        const disclaimerElem = getDisclaimerElem(className)
 
-          if (disclaimerElem && !acknowledged) {
-            const disclaimerCloseButtonElem = disclaimerElem.querySelector(".close-button")
+        initializeDisclaimerControls(className)
 
-            disclaimerCloseButtonElem.addEventListener("click", event => {
-              event.preventDefault()
-
-              hideDisclaimer(disclaimerElem)
-              acknowledgeDisclaimer(className)
-            })
-
-            showDisclaimer(disclaimerElem)
-          }
-        })
-      }
+        if (disclaimerElem && !isAcknowledged) {
+          showDisclaimer(disclaimerElem)
+        }
+      })
     }
 
     initializeDisclaimers()
