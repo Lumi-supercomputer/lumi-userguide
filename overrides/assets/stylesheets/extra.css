@@ -1,7 +1,13 @@
+/* Gibson font */
 @import url("https://use.typekit.net/nlo5lta.css?ver=5.5.3");
 
 :root {
   --md-text-font: "canada-type-gibson";
+}
+
+.md-header__title,
+.md-typeset :is(h1, h2, .md-button) {
+  letter-spacing: -.25px;
 }
 
 .md-header__topic:not([data-md-component=header-topic])>.md-ellipsis {
@@ -30,10 +36,6 @@
   [data-md-toggle="search"]:not(:checked)~.md-header .md-search__form {
     box-shadow: none;
     border: 2px solid var(--md-default-fg-color);
-
-    * {
-      color: var(--md-default-fg-color);
-    }
   }
 }
 
@@ -94,28 +96,40 @@
     font-weight: 400;
   }
 
-  .lumi-links {
-    >ul {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      list-style: none;
-      padding: .5rem 0;
-      margin: 0 !important;
-
-      >li { margin: .5rem; }
-    }
-  }
-
   .grid.cards {
     >ul, >ol {
       >li {
         border-radius: 0;
+
+        :is(h1,h2) ~ hr {
+          margin-top: .5em;
+        }
+
+        h1, h2 {
+          margin: 0;
+        }
+
+        h1 {
+          font-size: .85rem;
+        }
+
+        h2 {
+          font-size: .8rem;
+        }
       }
     }
+  }
 
-    :has(>.lumi-links) {
+  .grid.cards.lumi-links {
+    >ul ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+      margin: 0;
       padding: 0;
+
+      >li { margin: 0 .5rem; }
     }
   }
 }
