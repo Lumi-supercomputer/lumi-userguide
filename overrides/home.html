@@ -1,27 +1,37 @@
 {% extends "main.html" %}
 
+{% set background_url = config.extra.home_background %}
+
 {% block styles %}
 {{ super() }}
+{% if background_url %}
+<link rel="preload" as="image" href="{{ background_url }}">
+{% endif %}
 <style scoped>
-  .md-typeset .lumi-links {
-    >ul {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      list-style: none;
-      padding: .5rem 0;
-      margin: 0 !important;
-
-      >li { margin: .5rem; }
-    }
+{% if background_url %}
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        color-mix(in srgb, #000, transparent 50%)
+      ),
+      url({{ background_url }})
+      center / cover
+      no-repeat
+      fixed
+      var(--md-default-bg-color);
   }
   .md-typeset .grid.cards {
-    grid-gap: .5rem;
+    gap: 1rem;
 
-    :has(>.lumi-links) {
-      padding: 0;
+    li {
+      background-color: var(--md-default-bg-color);
     }
   }
+{% endif %}
 </style>
 {% endblock styles %}
 
