@@ -10,6 +10,7 @@
 [pyfirecrest-docs]: https://pyfirecrest.readthedocs.io/en/stable/index.html
 [pyfirecrest-api-v2]: https://pyfirecrest.readthedocs.io/en/stable/reference_v2_index.html
 [lumio]: ./../../storage/lumio/index.md
+[firecrest-mcp]: ./../../laif/software/agent-infrastructure/firecrest-mcp.md
 [api-ops-upload]: https://api.lumi.csc.fi/v1/docs#/filesystem/post_upload_filesystem__system_name__ops_upload_post
 [api-ops-download]: https://api.lumi.csc.fi/v1/docs#/filesystem/get_download_filesystem__system_name__ops_download_get
 [api-transfer-upload]: https://api.lumi.csc.fi/v1/docs#/filesystem/post_upload_filesystem__system_name__transfer_upload_post
@@ -20,6 +21,8 @@
 The FirecREST HPC API provides a standardized RESTful HTTP interface for accessing computing resources on LUMI. It offers APIs for managing jobs through Slurm scheduler, performing file system operations over personal and project data, and for transferring large amounts of data to or from the system.
 
 It is an ideal solution for building automated access to computing resources, as well as for creating and running personal web-based client applications that consume computing resources.
+
+To let an AI agent on your workstation transfer files and run jobs on LUMI through the API, see the [FirecREST MCP Server][firecrest-mcp].
 
 ## How to get access to the API?
 
