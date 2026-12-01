@@ -218,9 +218,13 @@ directories you choose mounted.
     try the IPv6 address first.
 
     Finally, start a containerized agent following one of the
-    [moat examples](https://github.com/AaltoRSE/moat/blob/main/EXAMPLES.md), such as
+    [moat examples](https://github.com/AaltoRSE/moat/blob/main/EXAMPLES.md). We
+    recommend
     the
-    [simple agents example](https://github.com/AaltoRSE/moat/tree/main/examples/simple_agents).
+    [simple agents example](https://github.com/AaltoRSE/moat/tree/main/examples/simple_agents)
+    for Linux. On macOS, only the
+    [Docker agents example](https://github.com/AaltoRSE/moat/tree/main/examples/docker_agents)
+    is supported.
 
     ```bash
     # OpenCode
