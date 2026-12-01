@@ -158,13 +158,13 @@ We recommend running the agent in a container and the server outside it. The age
 access the files you mount into the container, and not your token or other credentials.
 
 The following instructions for running the agent in a container use
-[moat](https://github.com/AaltoRSE/moat), developed by
-[Aalto Research Software Engineers](https://scicomp.aalto.fi/rse/). Moat is a command
+[`moat`](https://github.com/AaltoRSE/moat), developed by
+[Aalto Research Software Engineers](https://scicomp.aalto.fi/rse/). `moat` is a command
 line tool that runs any agent in an Apptainer or Docker container with only the
 directories you choose mounted.
 
 !!! Tip "Other tools for running agents in containers"
-    Moat is supported for Linux and macOS. If you are using Windows, follow the
+    `moat` is supported for Linux and macOS. If you are using Windows, follow the
     instructions for running the agent on the workstation host, or use an alternative
     approach like [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/get-started/) or
     [Claude Code development containers](https://code.claude.com/docs/en/devcontainer).
@@ -187,44 +187,80 @@ directories you choose mounted.
         anyone on the same network, for example the same Wi-Fi, could use the tools with your
         token.
 
-    Start the server:
-
-    ```bash
-    cd /home/<username>/example-project
-    firecrest-mcp --firecrest-url https://api.lumi.csc.fi/v1 --transport http
-    ```
-
-    Add the FirecREST MCP Server and the Knowledge MCP Server to the
-    agent's MCP configuration, such as `opencode.json` for OpenCode or `.mcp.json` for
-    Claude Code. There is an
-    [example configuration for Claude][example mcp-http] in the server repository:
-
-    ```json
-    {
-        "mcpServers": {
-            "firecrest-lumi": {
-                "type": "http",
-                "url": "http://127.0.0.1:8000/mcp"
-            },
-            "lumi-knowledge": {
-                "type": "http",
-                "url": "https://lumi-aif-agents.2.rahtiapp.fi/mcp"
-            }
-        }
-    }
-    ```
-
-    Write `127.0.0.1` and not `localhost`. The server only listens on IPv4, and the agent may
-    try the IPv6 address first.
-
-    Finally, start a containerized agent following one of the
-    [moat examples](https://github.com/AaltoRSE/moat/blob/main/EXAMPLES.md). We
-    recommend
-    the
+	These instructions assume you intend to run a containerized agent using `moat`
+    following one of the [moat examples](https://github.com/AaltoRSE/moat/blob/main/EXAMPLES.md).
+    We recommend the
     [simple agents example](https://github.com/AaltoRSE/moat/tree/main/examples/simple_agents)
     for Linux. On macOS, only the
     [Docker agents example](https://github.com/AaltoRSE/moat/tree/main/examples/docker_agents)
     is supported.
+
+    === "Linux"
+
+        Start the server:
+
+        ```bash
+        cd /home/<username>/example-project
+        firecrest-mcp --firecrest-url https://api.lumi.csc.fi/v1 --transport http
+        ```
+
+		Add the FirecREST MCP Server and the Knowledge MCP Server to the
+		agent's MCP configuration, such as `opencode.json` for OpenCode or `.mcp.json` for
+		Claude Code. There is an
+		[example configuration for Claude][example mcp-http] in the server repository:
+
+        ```json
+        {
+            "mcpServers": {
+                "firecrest-lumi": {
+                    "type": "http",
+                    "url": "http://127.0.0.1:8000/mcp"
+                },
+                "lumi-knowledge": {
+                    "type": "http",
+                    "url": "https://lumi-aif-agents.2.rahtiapp.fi/mcp"
+                }
+            }
+        }
+        ```
+
+        Write `127.0.0.1` and not `localhost`. The server only listens on IPv4, and the agent may
+        try the IPv6 address first.
+
+	=== "macOS"
+
+        Podman runs containers in a virtual machine, and `127.0.0.1` inside the container does not
+        reach your workstation. Instead, the container reaches the server through the name
+        `host.containers.internal`. The server rejects requests sent to names it does not know, so
+        start it with `--allowed-host`. Without it, the agent gets the error `HTTP 421 Misdirected
+        Request`:
+
+        ```bash
+        cd /Users/<username>/example-project
+        firecrest-mcp --firecrest-url https://api.lumi.csc.fi/v1 --transport http --allowed-host host.containers.internal
+        ```        
+
+		Add the FirecREST MCP Server and the Knowledge MCP Server to the
+		agent's MCP configuration, such as `opencode.json` for OpenCode or `.mcp.json` for
+		Claude Code. Here is an adaptation of the
+		[example configuration for Claude][example mcp-http] in the server repository:
+
+        ```json
+        {
+            "mcpServers": {
+                "firecrest-lumi": {
+                    "type": "http",
+                    "url": "http://host.containers.internal:8000/mcp"
+                },
+                "lumi-knowledge": {
+                    "type": "http",
+                    "url": "https://lumi-aif-agents.2.rahtiapp.fi/mcp"
+                }
+            }
+        }
+        ```
+
+    Finally, start a containerized agent with `moat`:
 
     ```bash
     # OpenCode
