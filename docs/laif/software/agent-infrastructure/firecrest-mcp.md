@@ -100,7 +100,13 @@ uv tool install git+https://github.com/CSCfi/firecrest-mcp.git
 !!! Warning "Alpha version"
     The server is an alpha version. Use it with care. Bug fixes can be released at any time, so
     keep your installation up to date. The server checks its version itself and tells you when a
-    newer version is available. To update the server to the latest version, run:
+    newer version is available. To see the installed version, run:
+
+    ```bash
+    firecrest-mcp --version
+    ```
+
+    To update the server to the latest version, run:
 
     ```bash
     uv tool upgrade firecrest-mcp
