@@ -1,6 +1,6 @@
 [terms-of-use]: https://www.lumi-supercomputer.eu/lumi-general-terms-of-use_1-0/
 [support-account]: https://lumi-supercomputer.eu/user-support/need-help/account/
-[myaccessid-profile]: https://mms.myaccessid.org/profile/
+[myaccessid-profile]: https://profile.myaccessid.org/profile  
 [mycsc-profile]: https://my.csc.fi/
 [puttygen]: https://www.puttygen.com/#How_to_use_PuTTYgen
 [support]: https://lumi-supercomputer.eu/user-support/need-help/
@@ -140,11 +140,11 @@ start by generating an SSH key pair as detailed below.
     in your [:material-account: **MyAccessID user profile**][myaccessid-profile]. From there, the public key will be 
     copied to LUMI.
 
-    To register your key, click on the *Settings* item of the menu on the left
-    as shown in the figure below. Then select *SSH keys* and click the *New key* button. Now copy and paste the content of your **public** key file in the text area and click the *Add SSH key* button.
+    To register your key, click on the *Authentication* item of the menu on the left
+    as shown in the figure below. Then select *SSH keys* and click the *Add new key* button. Now copy and paste the content of your **public** key file in the text area and click the *Add* button.
 
     <figure>
-      <img src="../../assets/images/MyAccessID_ssh-key.png" width="480" alt="Screenshot of user profile settings to setup ssh public key">
+      <img src="../../assets/images/MyAccessID_ssh-key-nov26.png" width="480" alt="Screenshot of user profile settings to setup ssh public key">
       <figcaption>MyAccessID Own profile information to add ssh public key.</figcaption>
     </figure>
 
