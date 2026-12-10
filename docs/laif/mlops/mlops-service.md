@@ -1,4 +1,4 @@
-# MLOps Service
+# LATU
 
 [lumi-k-docs]: https://docs.lumi-supercomputer.eu/runjobs/lumi-k/getting-started/lumi_k_what_is/
 [kubeflow-docs]: https://www.kubeflow.org/docs/
@@ -12,7 +12,7 @@
 
 ## Overview
 
-The LUMI AI Factory MLOps service brings together tools for developing, training and deploying ML models. It lets you manage ML workflows throughout the development lifecycle, all in one user interface.
+LATU (LUMI AI Training & Use), the LUMI AI Factory MLOps service, brings together tools for developing, training and deploying ML models. It lets you manage ML workflows throughout the development lifecycle, all in one user interface.
 
 One of the main tools in the service is **[Kubeflow][kubeflow-docs]**, which runs and orchestrates machine learning workloads on Kubernetes. **[MLflow][mlflow-docs]** is used for tracking experiments, managing models, and monitoring the results of training runs.
 
@@ -28,8 +28,8 @@ The service runs on **[LUMI-K][lumi-k-docs]**, the Kubernetes platform of LUMI.
 
 | Term | Meaning |
 |---|---|
-| **MLOps service** | Kubeflow, MLflow, KServe and the `remote` runtime, set up to work together with LUMI and LUMI-O |
-| **LUMI-K** | The Kubernetes platform of LUMI that the MLOps service runs on |
+| **LATU** | LUMI AI Training & Use, the LUMI AI Factory MLOps service: Kubeflow, MLflow, KServe and the `remote` runtime, set up to work together with LUMI and LUMI-O |
+| **LUMI-K** | The Kubernetes platform of LUMI that LATU runs on |
 | **Kubeflow project** | Your project in Kubeflow (`kf-...`), with its own MLflow |
 | **LUMI project** | Your LUMI computing project (`project_<number>`); LUMI jobs use its billing units |
 | **Workspace** | Your JupyterLab in Kubeflow |
@@ -38,7 +38,7 @@ The service runs on **[LUMI-K][lumi-k-docs]**, the Kubernetes platform of LUMI.
 
 ## Who is it for
 
-The MLOps service is for users who want to build and automate ML workflows and focus on their models rather than managing the infrastructure around them.
+LATU is for users who want to build and automate ML workflows and focus on their models rather than managing the infrastructure around them.
 
 Whether you are building your first automated pipeline or running complex, resource-intensive workloads, the service provides tools to simplify and automate the work around your models.
 
@@ -50,11 +50,11 @@ Whether you are building your first automated pipeline or running complex, resou
 
 ## Getting started
 
-Getting started with the MLOps service only requires a few steps.
+Getting started with LATU only requires a few steps.
 
 1. **Make sure** you have an active LUMI project with access to LUMI, LUMI-K, and LUMI-O. We strongly recommend a [robot account][robot-account] for the LUMI project: without one, every user needs a personal FirecREST token that expires every 24 hours.
 2. **Log in** to CSC's [Kubeflow][kf-env] and create a Kubeflow project for your work.
-3. **Set up** your workspace and credentials by following the instructions in the [MLOps tutorial][mlops-tutorial].
+3. **Set up** your workspace and credentials by following the instructions in the [LATU tutorial][mlops-tutorial].
 4. **Start working** using Kubeflow and the available MLOps tools.
 
 Once the setup is finished, you can create and run your machine learning workloads through Kubeflow and use LUMI's HPC resources with the `remote` runtime.
@@ -67,7 +67,7 @@ Once the setup is finished, you can create and run your machine learning workloa
 
     The `remote` runtime, LUMI-O, and MLflow are designed to work together as part of your machine learning workflow. LUMI-O provides project storage for data and other artifacts, while MLflow tracks experiments and manages models, with its artifacts stored in LUMI-O.
 
-    If you are not familiar with using LUMI-O or MLflow in your training scripts and Kubeflow pipelines, the [MLOps tutorial][mlops-tutorial] provides short, practical examples showing how these components can be integrated into your own work.
+    If you are not familiar with using LUMI-O or MLflow in your training scripts and Kubeflow pipelines, the [LATU tutorial][mlops-tutorial] provides short, practical examples showing how these components can be integrated into your own work.
 
 The `remote` runtime is used in the same way as other [Kubeflow Trainer][kf-trainer] runtimes. The main difference is that the `remote` runtime executes the job on LUMI instead of in the Kubeflow cluster.
 
@@ -126,7 +126,7 @@ client.wait_for_job_status(job_id)
 print(f"Training job completed successfully: {job_id}")
 ```
 
-In the [MLOps tutorial][mlops-tutorial], `credentials.user()` fills in your Kubeflow username.
+In the [LATU tutorial][mlops-tutorial], `credentials.user()` fills in your Kubeflow username.
 
 The `remote` runtime handles transferring the files to LUMI, submitting the Slurm job, and monitoring its execution. The job's files go to `<remote path>/kf_output/<user>/<date>/<job>/` on LUMI, where `<remote path>` is the folder set in the credential Secret.
 
@@ -141,6 +141,6 @@ You can check the pod logs after the job is completed:
 print("\n".join(TrainerClient().get_job_logs(name=job_id, step="node-0")))
 ```
 
-The pod log shows what the `remote` runtime did and, if the job completed, the job's output. If the job fails on LUMI, the error messages are in the Slurm output files. The [MLOps tutorial][mlops-tutorial] shows how to fetch them without logging in to LUMI.
+The pod log shows what the `remote` runtime did and, if the job completed, the job's output. If the job fails on LUMI, the error messages are in the Slurm output files. The [LATU tutorial][mlops-tutorial] shows how to fetch them without logging in to LUMI.
 
-For a complete example, see the [MLOps tutorial][mlops-tutorial].
+For a complete example, see the [LATU tutorial][mlops-tutorial].

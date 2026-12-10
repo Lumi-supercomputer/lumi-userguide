@@ -185,7 +185,7 @@ nav:
       - Dataset as a Service:
         - User guide: laif/data/daas-guide.md
     - Machine Learning Operations:
-      - MLOps service: laif/mlops/mlops-service.md
+      - LATU: laif/mlops/mlops-service.md
     - AI Inference:
       - Overview: laif/inference/index.md
       - Aitta Inference Service: laif/inference/aitta.md
