@@ -186,6 +186,7 @@ nav:
         - User guide: laif/data/daas-guide.md
     - Machine Learning Operations:
       - LATU: laif/mlops/latu.md
+      - Using LATU: laif/mlops/using-latu.md
     - AI Inference:
       - Overview: laif/inference/index.md
       - Aitta Inference Service: laif/inference/aitta.md
