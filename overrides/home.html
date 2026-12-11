@@ -1,40 +1,5 @@
 {% extends "main.html" %}
 
-{% set background_url = config.extra.home_background %}
-
-{% block styles %}
-{{ super() }}
-{% if background_url %}
-<link rel="preload" as="image" href="{{ background_url }}">
-{% endif %}
-<style scoped>
-{% if background_url %}
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(
-        color-mix(in srgb, #000, transparent 50%)
-      ),
-      url({{ background_url }})
-      center / cover
-      no-repeat
-      fixed
-      var(--md-default-bg-color);
-  }
-  .md-typeset .grid.cards {
-    gap: 1rem;
-
-    li {
-      background-color: var(--md-default-bg-color);
-    }
-  }
-{% endif %}
-</style>
-{% endblock styles %}
-
 {% block content %}
 {{ page.content }}
 {% endblock content %}
