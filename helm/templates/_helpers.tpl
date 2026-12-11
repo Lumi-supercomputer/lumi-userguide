@@ -61,8 +61,19 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{/*
 Networking
 */}}
+{{- define "lumi-docs.rahtiappHost" -}}
+{{- include "lumi-docs.name" . | printf "%s.rahtiapp.fi" }}
+{{- end }}
+
+{{/*
+siteUrl, or the rahtiapp.fi URL if siteUrl is not set.
+*/}}
+{{- define "lumi-docs.siteUrl" -}}
+{{- .Values.siteUrl | default (include "lumi-docs.rahtiappHost" . | printf "https://%s/") }}
+{{- end }}
+
 {{- define "lumi-docs.siteHost" -}}
-{{- (.Values.siteUrl | required "siteUrl not provided!" | urlParse).hostname }}
+{{- (include "lumi-docs.siteUrl" . | urlParse).hostname }}
 {{- end }}
 
 {{/*

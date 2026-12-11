@@ -33,7 +33,7 @@ spec:
   selector:
     matchLabels:
 {{ include "lumi-docs.selectorLabels" . | indent 6 }}
-  replicas: {{ .Values.replicaCount | default 1 }}
+  replicas: {{ .Values.replicaCount | required "replicaCount not provided!" }}
   template:
     metadata:
       labels:

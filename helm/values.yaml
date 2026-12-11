@@ -1,24 +1,57 @@
+# Defaults give a preview deployment at https://<name>.rahtiapp.fi/.
+# Production overrides are kept in values-production.yaml:
+#
+#   helm install lumi-docs helm/ -f helm/values-production.yaml
+#
+# Values that should not be committed (none at the moment) go into a
+# private values file outside the repository, passed as an extra -f.
 
 git:
   uri: https://github.com/Lumi-supercomputer/lumi-userguide.git
   ref: production
-environment: production
-siteUrl: https://docs.lumi-supercomputer.eu/
+
+# 'preview' shows a development build disclaimer on every page.
+# Production: see values-production.yaml.
+environment: preview
+
+# Defaults to https://<name>.rahtiapp.fi/ if not set. Any other host
+# gets a Let's Encrypt certificate and an Ingress, see acme below.
+# Production: see values-production.yaml.
+siteUrl: null
+
+# List of IP addresses/ranges to allow access from, e.g.
+# - 127.0.0.1
+# - 192.168.0.0/16
+# Allow any if empty:
 ipAllowlist: []
+
+# ImageStreamTags in the 'openshift' namespace. Each replaces the
+# final FROM image of its Containerfile.
+#
+# Python image for building the site (Containerfile.builder):
 baseImage: python:3.12-ubi9
+# nginx image for serving the built site (Containerfile):
 serverImage: nginx:1.26-ubi9
-replicaCount: 2
+
+# Production: see values-production.yaml.
+replicaCount: 1
+
 localRegistry: image-registry.openshift-image-registry.svc:5000
+
+# Defaults to the chart name if not set:
 nameOverride: null
 
+# Only used if the siteUrl host does not end in '.rahtiapp.fi'.
+# Production: see values-production.yaml.
 acme:
-  # Name of the cert-manager Issuer. Required if siteUrl
-  # does not point to a '*.rahtiapp.fi' host:
-  issuerName: letsencrypt
+  # Name of the cert-manager Issuer. Required for a custom host:
+  issuerName: null
   # Optional contact address for the Let's Encrypt account:
   email: null
-  # Use https://acme-staging-v02.api.letsencrypt.org/directory for testing:
-  server: https://acme-v02.api.letsencrypt.org/directory
+  # ACME directory URL. Required for a custom host. For testing, use
+  # https://acme-staging-v02.api.letsencrypt.org/directory
+  # together with a different issuerName:
+  server: null
   # Optional extra fields for the Certificate spec, e.g. renewBefore.
   # Let's Encrypt decides the certificate lifetime, so duration is ignored:
   certificate: {}

@@ -9,7 +9,7 @@ metadata:
     haproxy.router.openshift.io/ip_allowlist: {{ .Values.ipAllowlist | join " " }}
 {{- end }}
 spec:
-  host: {{ include "lumi-docs.name" . | printf "%s.rahtiapp.fi" }}
+  host: {{ include "lumi-docs.rahtiappHost" . }}
   to:
     kind: Service
     name: {{ include "lumi-docs.name" . }}

@@ -29,9 +29,9 @@ spec:
       dockerfilePath: Containerfile
       env:
         - name: PROPERDOCS_ENV
-          value: {{ .Values.environment | default "preview" }}
+          value: {{ .Values.environment | required "environment not provided!" }}
         - name: SITE_URL
-          value: {{ .Values.siteUrl | required "siteUrl not provided!" }}
+          value: {{ include "lumi-docs.siteUrl" . }}
       buildArgs:
         - name: builder_image
           value: {{ printf "%s/%s/%s:latest" .Values.localRegistry

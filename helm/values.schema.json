@@ -28,15 +28,17 @@
       "$ref": "#/$defs/gitSource"
     },
     "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "siteUrl": {
+      "description": "Defaults to https://<name>.rahtiapp.fi/ if not set.",
       "type": [
         "string",
         "null"
       ],
-      "default": "preview"
-    },
-    "siteUrl": {
-      "type": "string",
-      "format": "uri"
+      "format": "uri",
+      "minLength": 1
     },
     "ipAllowlist": {
       "type": "array",
@@ -61,7 +63,8 @@
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "minLength": 1
     },
     "acme": {
       "description": "Let's Encrypt (ACME) certificate for a custom siteUrl host. Has no effect if the siteUrl host ends in '.rahtiapp.fi'.",
@@ -71,21 +74,24 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "minLength": 1
         },
         "email": {
           "type": [
             "string",
             "null"
           ],
-          "format": "email"
+          "format": "email",
+          "minLength": 1
         },
         "server": {
           "type": [
             "string",
             "null"
           ],
-          "format": "uri"
+          "format": "uri",
+          "minLength": 1
         },
         "certificate": {
           "description": "Extra fields merged into the Certificate spec.",
