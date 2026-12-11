@@ -1,0 +1,12 @@
+{{- $secretname := include "lumi-docs.webhookSecretName" . -}}
+{{- if not (lookup "v1" "Secret" .Release.Namespace $secretname) }}
+A new GitHub webhook secret was generated. Update the webhook in the GitHub
+repository settings (Settings > Webhooks), with content type application/json:
+
+  oc describe buildconfig {{ include "lumi-docs.name" . }} -n {{ .Release.Namespace }}
+
+shows the webhook URL with <secret> as a placeholder. Fill it in with:
+
+  oc get secret {{ $secretname }} -n {{ .Release.Namespace }} \
+    -o jsonpath='{.data.WebHookSecretKey}' | base64 -d
+{{- end }}
