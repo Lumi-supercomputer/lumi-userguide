@@ -40,7 +40,6 @@ theme:
 extra:
   environment: !ENV [PROPERDOCS_ENV, "preview"]
   official_site_url: https://docs.lumi-supercomputer.eu/
-  generator: false
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/Lumi-supercomputer/lumi-userguide/
