@@ -49,7 +49,7 @@
       "type": "string"
     },
     "serverImage": {
-      "type,": "string"
+      "type": "string"
     },
     "replicaCount": {
       "$ref": "#/$defs/deploymentReplicas"
@@ -62,6 +62,39 @@
         "string",
         "null"
       ]
+    },
+    "acme": {
+      "description": "Let's Encrypt (ACME) certificate for a custom siteUrl host. Has no effect if the siteUrl host ends in '.rahtiapp.fi'.",
+      "type": "object",
+      "properties": {
+        "issuerName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "email"
+        },
+        "server": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "certificate": {
+          "description": "Extra fields merged into the Certificate spec.",
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
     }
   }
 }

@@ -57,3 +57,34 @@ Selector labels
 app.kubernetes.io/name: {{ include "lumi-docs.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
+
+{{/*
+Networking
+*/}}
+{{- define "lumi-docs.siteHost" -}}
+{{- (.Values.siteUrl | required "siteUrl not provided!" | urlParse).hostname }}
+{{- end }}
+
+{{/*
+ACME resources and the Ingress are only needed for custom hostnames,
+*.rahtiapp.fi is covered by the cluster's default certificate.
+*/}}
+{{- define "lumi-docs.useCustomHost" -}}
+{{- include "lumi-docs.siteHost" . | hasSuffix ".rahtiapp.fi" | not | ternary "true" "" }}
+{{- end }}
+
+{{- define "lumi-docs.ingressName" -}}
+{{- include "lumi-docs.siteHost" . | replace "." "-" | trunc 63 | trimSuffix "-" }}
+{{- end }}
+
+{{- define "lumi-docs.domainTlsSecretName" -}}
+{{- include "lumi-docs.ingressName" . | printf "%s-tls" | trunc 63 | trimSuffix "-" }}
+{{- end }}
+
+{{- define "lumi-docs.acmeIssuerName" -}}
+{{- .Values.acme.issuerName | required "acme.issuerName not provided!" }}
+{{- end }}
+
+{{- define "lumi-docs.acmeAccountKeySecretName" -}}
+{{- include "lumi-docs.acmeIssuerName" . | printf "%s-account-key" | trunc 63 | trimSuffix "-" }}
+{{- end }}

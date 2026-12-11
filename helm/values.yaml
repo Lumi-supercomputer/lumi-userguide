@@ -10,3 +10,15 @@ serverImage: nginx:1.26-ubi9
 replicaCount: 2
 localRegistry: image-registry.openshift-image-registry.svc:5000
 nameOverride: null
+
+acme:
+  # Name of the cert-manager Issuer. Required if siteUrl
+  # does not point to a '*.rahtiapp.fi' host:
+  issuerName: letsencrypt
+  # Optional contact address for the Let's Encrypt account:
+  email: null
+  # Use https://acme-staging-v02.api.letsencrypt.org/directory for testing:
+  server: https://acme-v02.api.letsencrypt.org/directory
+  # Optional extra fields for the Certificate spec, e.g. renewBefore.
+  # Let's Encrypt decides the certificate lifetime, so duration is ignored:
+  certificate: {}

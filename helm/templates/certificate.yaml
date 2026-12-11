@@ -1,0 +1,20 @@
+{{- if include "lumi-docs.useCustomHost" . }}
+{{- $sitehost := include "lumi-docs.siteHost" . -}}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "lumi-docs.ingressName" . }}
+  labels:
+{{ include "lumi-docs.labels" . | indent 4 }}
+spec:
+  secretName: {{ include "lumi-docs.domainTlsSecretName" . }}
+{{- with .Values.acme.certificate }}
+{{ toYamlPretty . | indent 2 }}
+{{- end }}
+  issuerRef:
+    name: {{ include "lumi-docs.acmeIssuerName" . }}
+    kind: Issuer
+  commonName: {{ $sitehost }}
+  dnsNames:
+    - {{ $sitehost }}
+{{- end }}
