@@ -56,11 +56,6 @@
     text-decoration: underline .145em;
   }
 
-  .md-tabs__item:nth-of-type(2) {
-    margin-right: 2em;
-    color: var(--md-accent-fg-color);
-  }
-
   .md-tabs__item:not(.md-tabs__item--active) {
     font-weight: 500;
     letter-spacing: -.25px;
