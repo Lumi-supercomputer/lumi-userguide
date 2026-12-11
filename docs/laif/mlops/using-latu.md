@@ -256,7 +256,7 @@ Pipeline steps that use LUMI-O themselves need the LUMI-O keys. [`kfp.attach_aws
 
 ## Serving models with KServe
 
-KServe can serve models from the project's MLflow in the Kubeflow cluster. It runs on CPUs only, so its use is limited to small models. Pipeline 202 of the [LATU tutorial][mlops-tutorial] deploys a model with KServe as an example. The tutorial's helper `kserve.setup()` creates the resources KServe needs, once per project.
+KServe can serve models from the project's MLflow in the Kubeflow cluster. The Kubeflow cluster has no GPUs, so KServe runs on CPUs, which limits it to small models. Pipeline 202 of the [LATU tutorial][mlops-tutorial] deploys a model with KServe as an example. The tutorial's helper `kserve.setup()` creates the resources KServe needs, once per project.
 
 ## Helper tools
 

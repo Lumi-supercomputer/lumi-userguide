@@ -27,7 +27,7 @@ The service runs on **[LUMI-K][lumi-k-docs]**, the Kubernetes platform of LUMI.
 
 | Term | Meaning |
 |---|---|
-| **LATU** | LUMI AI Training & Use, the LUMI AI Factory MLOps service: Kubeflow, MLflow and the `remote` runtime, set up to work together with LUMI and LUMI-O |
+| **LATU** | LUMI AI Training & Use, the LUMI AI Factory MLOps service: Kubeflow, MLflow, KServe and the `remote` runtime, set up to work together with LUMI and LUMI-O |
 | **LUMI-K** | The Kubernetes platform of LUMI that LATU runs on |
 | **Kubeflow project** | Your project in Kubeflow (`kf-...`), with its own MLflow |
 | **LUMI project** | Your LUMI computing project (`project_<number>`); LUMI jobs use its billing units |
