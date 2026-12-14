@@ -55,7 +55,7 @@ matches one of these.
 
 
 !!! Info
-    During maintenance breaks you may see a warning that the host key fingerprint has changed. This happens while the node is rebooting and before the administrators either change back the regular host keys or add a warning that the system is still under maintenance. _DO NOT_ accept an unknown key. If you get this warning, you will not be able to log in yet. Instead, wait for the user communication that the login nodes are available again.
+    During maintenance breaks, or occasional login node reboots, you may see a warning that the host key fingerprint has changed. This can happen, for example, because login traffic is temporarily routed to a different server than usual. _DO NOT_ accept an unknown key. If you get this warning during or after a maintenance break, you will not be able to log in yet (instead, wait for the user communication that the login nodes are available again). If you get this warning outside any known maintenance break, wait for a few minutes before trying to connect again. In most cases the fingerprint appears normal again once the routing to login nodes returns to normal.
 
 
 
