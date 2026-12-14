@@ -53,6 +53,12 @@ matches one of these.
 | RSA        | `SHA256:ypbqdMWtk9ZdXEROkeEpv+3PCEXWjPLGI79IXGHe9ac`     |
 | ECDSA      | `SHA256:hY4mnRCYb8bRchTnVcFo7SqoHHHEsUh9Ym38F4sHN1Y`     |
 
+
+!!! Info
+    Shortly after maintenance breaks you may see a warning that the host key fingerprint has changed. This is completely normal, but _DO NOT_ accept an unknown key. Instead, wait for a few minutes, and try connecting again. In most cases the fingerprint appears normal again once the routing to login nodes returns to normal.
+
+
+
 ## Troubleshooting
 
 If you have trouble connecting to LUMI, you can run the SSH client with verbose
