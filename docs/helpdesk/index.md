@@ -64,7 +64,7 @@ The LUMI helpdesk is open every weekday from Monday to Friday except during [Fin
 | End   | 6:00 PM | 7:00 PM | 5:00 PM (4:00 PM) |
 
 
-*Please note that the response times may be slightly longer during the end-of-year holiday season (21.12.2026-4.1.2027)*
+*Please note that the response times may be slightly longer during the end-of-year holiday season (21.12.2026 - 4.1.2027)*
 
 <br />
 
