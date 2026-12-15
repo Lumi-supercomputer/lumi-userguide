@@ -10,17 +10,17 @@ This page describes how to use [LATU](latu.md) with your own code and data. The 
 
 ## Setting up a Kubeflow project
 
-A Kubeflow project needs a few Kubernetes Secrets. One project member creates the shared Secrets once per project. Every member who runs LUMI jobs as themselves creates their own.
+A Kubeflow project needs a few Kubernetes Secrets. One project member creates the shared Secrets once per project. Every member creates their own `lumi-<you>`: notebooks and pipelines use its LUMI-O keys.
 
 | Secret | Contents | Created by | Helper |
 |---|---|---|---|
 | `mlflow-server-secret` | LUMI-O keys for the project's MLflow | one member, once per project | `mlflow_server.create_secret()` |
 | `lumi-robot` (recommended) | The [robot account][robot-account]'s username and password, and LUMI-O keys | one member, once per project | `credentials.create_robot()` |
-| `lumi-<you>` | Your FirecREST token and LUMI-O keys | each member who runs jobs as themselves | `credentials.create()` |
+| `lumi-<you>` | Your LUMI-O keys, and your FirecREST token if you run jobs as yourself | every member | `credentials.create()` |
 
 Every Kubeflow project has its own MLflow, which starts once `mlflow-server-secret` exists. MLflow stores its artifacts in LUMI-O. Notebooks and LUMI jobs send artifacts through the MLflow server, so they never need these keys.
 
-A credential Secret (`lumi-robot` or `lumi-<you>`) is what a LUMI job runs with. Its name must start with `lumi-`. A job with `lumi-robot` runs on LUMI as the project's robot account, which gets new FirecREST tokens itself. A personal FirecREST token expires every 24 hours: renew it in your Secret with `credentials.update_token()`.
+A credential Secret (`lumi-robot` or `lumi-<you>`) is what a LUMI job runs with. Its name must start with `lumi-`. A job with `lumi-robot` runs on LUMI as the project's robot account, which gets new FirecREST tokens itself. With `lumi-robot`, you don't need a FirecREST token of your own. To run jobs as yourself, add your personal FirecREST token to `lumi-<you>`. It expires every 24 hours: add or renew it with `credentials.update_token()`.
 
 Create the LUMI-O keys at [auth.lumidata.eu][lumi-o-auth] for the LUMI project. LUMI-O keys belong to the project, so every member's keys reach the same buckets. Use a separate key pair for `lumi-robot` and for MLflow, so that they can be renewed without touching anyone's own keys. The keys expire, at most after a year.
 
@@ -32,7 +32,7 @@ Without the helpers, create a credential Secret with these keys:
 
 | Key | Value |
 |---|---|
-| `FIRECREST_TOKEN` | Your FirecREST token (personal Secret) |
+| `FIRECREST_TOKEN` | Your FirecREST token (personal Secret, only to run jobs as yourself) |
 | `FIRECREST_CLIENT_ID`, `FIRECREST_CLIENT_SECRET` | The robot account's username and password (`lumi-robot`) |
 | `FIRECREST_URL` | `https://api.lumi.csc.fi/v1` |
 | `FIRECREST_MACHINE` | `lumi` |
@@ -274,9 +274,9 @@ The helpers work only in a Kubeflow workspace, because they use the workspace's 
 
 | Module | Function | What it does |
 |---|---|---|
-| `credentials` | `create(lumi_project, remote_path, lumi_o_access_key)` | Creates your credential Secret `lumi-<you>`. Asks for your FirecREST token and LUMI-O secret key. |
+| `credentials` | `create(lumi_project, remote_path, lumi_o_access_key)` | Creates your credential Secret `lumi-<you>`. Asks for your LUMI-O secret key and FirecREST token; leave the token empty if you run jobs with `lumi-robot`. |
 | | `create_robot(robot_id, lumi_project, remote_path, lumi_o_access_key)` | Creates the project's `lumi-robot`. Asks for the robot account's password and the LUMI-O secret key. |
-| | `update_token()` | Replaces the FirecREST token in your credential Secret. |
+| | `update_token()` | Adds or replaces the FirecREST token in your credential Secret. |
 | | `user()`, `secret_name()` | Your Kubeflow username and the name of your credential Secret. |
 | | `load()` | The contents of your credential Secret, e.g. for a boto3 client in a notebook. |
 | | `check()` | Prints whether your credential Secret exists. |
