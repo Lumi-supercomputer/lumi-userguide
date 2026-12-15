@@ -1,10 +1,10 @@
 # LATU
 
-[lumi-k-docs]: https://docs.lumi-supercomputer.eu/runjobs/lumi-k/getting-started/lumi_k_what_is/
+[lumi-k-docs]: ../../runjobs/lumi-k/getting-started/lumi_k_what_is.md
 [kubeflow-docs]: https://www.kubeflow.org/docs/
 [mlflow-docs]: https://mlflow.org/docs/latest/ml/
-[firecrest-docs]: https://docs.csc.fi/computing/firecrest/
-[lumi-o-docs]: https://docs.lumi-supercomputer.eu/storage/lumio/
+[firecrest-docs]: https://docs.csc.fi/supercomputing/firecrest/
+[lumi-o-docs]: ../../storage/lumio/index.md
 [kf-env]: https://kf.apps.lumi-k.eu/
 [mlops-tutorial]: https://github.com/CSCfi/kubeflow-instructions-notebooks
 [robot-account]: https://docs.csc.fi/accounts/how-to-create-new-user-account/index.html#getting-a-machine-to-machine-robot-account
@@ -43,7 +43,7 @@ Whether you are building your first automated pipeline or running complex, resou
 
 !!! success "No HPC expertise required"
 
-    With Kubeflow and the `remote` runtime, you can access LUMI's HPC resources directly through the Kubeflow Dashboard.
+    With Kubeflow and the `remote` runtime, you can use LUMI's HPC resources directly from your Kubeflow notebooks and pipelines.
 
     You can submit and run jobs on LUMI without logging in to LUMI or using FirecREST yourself. You provide the Slurm script, and the `remote` runtime transfers the files, submits the job and monitors it.
 
@@ -52,12 +52,10 @@ Whether you are building your first automated pipeline or running complex, resou
 Getting started with LATU only requires a few steps.
 
 1. **Make sure** you have an active LUMI project with access to LUMI, LUMI-K, and LUMI-O. We strongly recommend a [robot account][robot-account] for the LUMI project: without one, every user needs a personal FirecREST token that expires every 24 hours.
-2. **Log in** to CSC's [Kubeflow][kf-env] and create a Kubeflow project for your work.
+2. **Log in** to CSC's [Kubeflow][kf-env]. Create a Kubeflow project for your work in **Projects → + New Project**, and a workspace (your JupyterLab) in **Workspaces → Create workspace**. The README of the [LATU tutorial][mlops-tutorial] lists workspace settings that work for it.
 3. **Set up** the Kubeflow project and your credentials, as described in [Using LATU in your own work](using-latu.md#setting-up-a-kubeflow-project). The [LATU tutorial][mlops-tutorial] does it step by step.
 4. **Start working** using Kubeflow and the available MLOps tools.
 
 Once the setup is finished, you can create and run your machine learning workloads through Kubeflow and use LUMI's HPC resources with the `remote` runtime.
-
-**That's it.** You do not need to log in to LUMI separately or use FirecREST yourself. You write the Slurm script that sets the LUMI resources, and the `remote` runtime submits the job and monitors it.
 
 [Using LATU in your own work](using-latu.md) describes how to run jobs on LUMI, where their files go, how to use LATU in pipelines, and the helper tools of the [LATU tutorial][mlops-tutorial].
