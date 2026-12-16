@@ -82,8 +82,8 @@ ${client}_build Containerfile.builder \
            lumi-docs-builder \
 && \
 ${client}_build Containerfile \
-           "$ARG_FILE" \
-           "$IMAGE_TAG" \
+                "$ARG_FILE" \
+                "$IMAGE_TAG" \
 && \
 echo -e '\nBuild successful.'
 printf '\nRun image with\n  %s run --rm --publish %s:%i:%i %s\n' \
