@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+<script>
+  const modifyExternalLinksToOpenInNewTab = () => {
+    const anchorElements = Array.from(document.getElementsByTagName("a"))
+
+    const anchorElementsWithHrefPointingOutside = anchorElements
+      .filter(a => a.host && a.host !== window.location.host && !a.hasAttribute("target"))
+
+    anchorElementsWithHrefPointingOutside
+      .forEach(a => a.setAttribute("target", "_blank"))
+  }
+
+  window.addEventListener("load", modifyExternalLinksToOpenInNewTab, false)
+</script>
+{% endblock extrahead %}
+
+{% block container %}
+{{ super() }}
+{#
+  Remove LUMI from site_name when shown next to the logo.
+  Note that this script is executed right after super()
+  above is found in the DOM, i.e. there is no event listener.
+
+  See extra.css for handling of '.hidden-lumi'.
+ #}
+<script>
+  const handleTitleElement = (nodeList, templateNode = undefined) => {
+    Array.from(nodeList)
+      .filter(node => node.nodeType === Node.TEXT_NODE)
+      .forEach(node => {
+        node.nodeValue = node.nodeValue.replace(/(?<=^\s*)\bLUMI\b/, "")
+
+        if (typeof templateNode !== "undefined") {
+          node.parentNode.insertBefore(templateNode.cloneNode(true), node)
+        }
+    })
+  }
+
+  const hiddenSpanElement = document.createElement("span")
+  const hiddenTextNode = document.createTextNode("LUMI")
+
+  hiddenSpanElement.appendChild(hiddenTextNode)
+  hiddenSpanElement.classList.add("hidden-lumi")
+
+  const headerTitleElement = document.querySelector(
+    ".md-header__topic:not([data-md-component=header-topic])>.md-ellipsis"
+  )
+  const sidebarTitleElement = document.querySelector(
+    ".md-nav__title:has(a[data-md-component=logo])"
+  )
+
+  if (headerTitleElement) {
+    handleTitleElement(headerTitleElement.childNodes, hiddenSpanElement)
+  }
+  if (sidebarTitleElement) {
+    handleTitleElement(sidebarTitleElement.childNodes)
+  }
+</script>
+{% endblock container %}
+
+{% block footer %}
+{% if config.extra.environment == "preview" %}
+{% include "partials/disclaimer.html" %}
+{% endif %}
+{{ super() }}
+{% endblock footer %}

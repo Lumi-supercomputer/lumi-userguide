@@ -1,0 +1,30 @@
+{{- if include "lumi-docs.useCustomHost" . }}
+{{- $sitehost := include "lumi-docs.siteHost" . -}}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "lumi-docs.ingressName" . }}
+  labels:
+{{ include "lumi-docs.labels" . | indent 4 }}
+  annotations:
+    haproxy.router.openshift.io/redirect-to-https: 'true'
+{{- if .Values.ipAllowlist | default list | len | lt 0 }}
+    haproxy.router.openshift.io/ip_allowlist: {{ .Values.ipAllowlist | join " " | quote }}
+{{- end }}
+spec:
+  rules:
+    - host: {{ $sitehost }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "lumi-docs.name" . }}
+                port:
+                  number: 8000
+  tls:
+    - hosts:
+        - {{ $sitehost }}
+      secretName: {{ include "lumi-docs.domainTlsSecretName" . }}
+{{- end }}
