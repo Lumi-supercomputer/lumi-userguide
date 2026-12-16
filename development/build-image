@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+
+# Builds the container image.
+# Prefers Podman, but falls back to Docker.
+#
+# Run from the repository root.
+
+set -o errexit \
+    -o pipefail
+
+if (( $# > 0 ))
+then
+  printf 'Usage: %s\n\n%s\n' "$0" 'Run from the repository root.'
+  exit 0
+fi
+
+if command -v podman &> /dev/null
+then
+  declare -r client=podman
+elif command -v docker &> /dev/null
+then
+  declare -r client=docker
+else
+  echo "No Podman or Docker found."
+  exit 1
+fi
+
+declare ARG_FILE BUILDER_ARG_FILE
+ARG_FILE=$(dirname "$0")/argfile.conf
+BUILDER_ARG_FILE=$(dirname "$0")/argfile.builder.conf
+readonly ARG_FILE BUILDER_ARG_FILE
+
+declare -a missing=()
+for argf in "$ARG_FILE" "$BUILDER_ARG_FILE"
+do
+  if ! [[ -f $argf ]]
+  then missing+=("$argf")
+  fi
+done
+readonly missing
+
+if (( "${#missing[@]}" ))
+then
+  echo "Missing argfiles:"
+  printf '  %s\n' "${missing[@]}"
+  echo "Are you not running from the repository root?"
+  exit 1
+fi
+
+
+podman_build() {
+  local -r containerfile="$1" arg_file="$2" tag="$3"
+
+  podman build --format docker \
+               --file "$containerfile" \
+               --build-arg-file "$arg_file" \
+               --tag "$tag" \
+           ./
+}
+
+docker_build() {
+    local -r containerfile="$1" arg_file="$2" tag="$3"
+
+    local -a build_args
+    mapfile -t build_args < "$(dirname "$0")/argfile.conf"
+    readonly build_args
+
+    docker build --file "$containerfile" \
+                 "${build_args[@]/#/--build-arg }" \
+                 --tag "$tag" \
+             ./
+}
+
+
+declare -r IMAGE_TAG=localhost/lumi-docs:latest \
+           HOST_IP=127.0.0.1
+declare -ri HOST_PORT=8000 \
+            CONT_PORT=8000
+
+${client}_build Containerfile.builder \
+           "$BUILDER_ARG_FILE" \
+           lumi-docs-builder \
+&& \
+${client}_build Containerfile \
+           "$ARG_FILE" \
+           "$IMAGE_TAG" \
+&& \
+echo -e '\nBuild successful.'
+printf '\nRun image with\n  %s run --rm --publish %s:%i:%i %s\n' \
+       $client \
+       $HOST_IP \
+       $HOST_PORT \
+       $CONT_PORT \
+       $IMAGE_TAG
+printf '\nAccess site at\n  http://%s:%i/\n' \
+       $HOST_IP \
+       $HOST_PORT
