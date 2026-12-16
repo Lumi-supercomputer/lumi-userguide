@@ -1,6 +1,6 @@
 # Using LATU in your own work
 
-[mlops-tutorial]: https://github.com/CSCfi/kubeflow-instructions-notebooks
+[mlops-tutorial]: https://github.com/lumi-ai-factory/latu-mlops-tutorials
 [kf-trainer]: https://www.kubeflow.org/docs/components/trainer/
 [kfp-docs]: https://www.kubeflow.org/docs/components/pipelines/
 [lumi-o-auth]: https://auth.lumidata.eu
@@ -293,7 +293,7 @@ The `utils` folder of the [LATU tutorial][mlops-tutorial] contains small Python 
 ```python
 import sys
 
-sys.path.insert(0, "/path/to/kubeflow-instructions-notebooks")
+sys.path.insert(0, "/path/to/latu-mlops-tutorials")
 
 from utils import credentials, lumi
 ```

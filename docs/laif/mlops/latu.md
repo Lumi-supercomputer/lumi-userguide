@@ -6,7 +6,7 @@
 [firecrest-docs]: https://docs.csc.fi/supercomputing/firecrest/
 [lumi-o-docs]: ../../storage/lumio/index.md
 [kf-env]: https://kf.apps.lumi-k.eu/
-[mlops-tutorial]: https://github.com/CSCfi/kubeflow-instructions-notebooks
+[mlops-tutorial]: https://github.com/lumi-ai-factory/latu-mlops-tutorials
 [robot-account]: https://docs.csc.fi/accounts/how-to-create-new-user-account/index.html#getting-a-machine-to-machine-robot-account
 
 ## Overview
