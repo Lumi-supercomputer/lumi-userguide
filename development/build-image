@@ -62,7 +62,7 @@ docker_build() {
     local -r containerfile="$1" arg_file="$2" tag="$3"
 
     local -a build_args
-    mapfile -t build_args < "$(dirname "$0")/argfile.conf"
+    mapfile -t build_args < "$arg_file"
     readonly build_args
 
     docker build --file "$containerfile" \
