@@ -40,7 +40,7 @@ See [CONTRIBUTING.MD](CONTRIBUTING.MD) for instructions on how to contribute to 
 The first step to build a local copy of the LUMI documentation is to clone
 the git repository.
 
-```
+```sh
 git clone git@github.com:Lumi-supercomputer/lumi-userguide.git
 cd lumi-userguide
 ```
@@ -48,7 +48,7 @@ cd lumi-userguide
 The next step is to set up your environment by creating a python virtual
 environment and to activate it.
 
-```
+```sh
 python3 -m venv venv
 source venv/bin/activate
 ```
@@ -56,51 +56,53 @@ source venv/bin/activate
 Once the virtual environment is ready, you can install the needed
 dependencies.
 
-```
-pip install -r requirements.txt
+```sh
+pip install --no-deps -r requirements.txt
 ```
 
 ### Edit with live preview
 
 With the appropriate python environment activated, go to the root
-directory of the repository (where the `mkdocs.yml` file is located) and run
+directory of the repository (where the `properdocs.yml` file is located) and run
 
-```
-mkdocs serve
+```sh
+properdocs serve
 ```
 
 This command will start a live-reloading local web server that can be accessed
-in a web browser via: http://127.0.0.1:8000. The local web serve will 
-automatically re-render and reload the site when you edit the documentation.
-
-### Build a Docker Image
-
-You can also create a Docker container to host the docs. First build
-an image from the included Dockerfile.
-
-```
-sudo docker build -t lumi-user-guide .
-```
-
-This will build a container image called `lumi-user-guide`. Once the
-image is built, you can run it.
-
-```
-docker run --rm -it -p 80:8000 --name lumi-user-guide lumi-user-guide
-```
-
-This will run a web server on your computer. You can view the content of the 
-user guide by pointing your browser to
-[localhost][3].
-
-[3]: http://localhost
+in a web browser via http://127.0.0.1:8000. The local web server will
+automatically re-render and reload the site when you edit the documentation. Add
+`--dirty` for a quicker reload.
 
 ### Generate the static site
 
 To build a self-contained directory containing the full website run:
 
 ```
-mkdocs build
+properdocs build
 ```
 
 The generated files will be located in the `site/` directory.
+
+### Run in a container
+
+You can also run build the container image to run the application. The script
+[development/build-image](development/build-image) builds the builder image
+and then uses that to build the final container image.
+
+```console
+$ development/build-image
+...
+
+Build successful.
+
+Run image with
+  podman run --rm --publish 127.0.0.1:8000:8000 --name lumi-docs localhost/lumi-docs:latest
+
+Access site at
+  http://127.0.0.1:8000/
+```
+
+Once running, point your web browser to the address shown. To stop and remove the
+container, activate the terminal and press CTRL+C. Or with `podman kill lumi-docs`
+from another terminal window/tab/split.
