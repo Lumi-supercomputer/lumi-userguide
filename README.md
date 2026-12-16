@@ -91,16 +91,18 @@ You can also run build the container image to run the application. The script
 and then uses that to build the final container image.
 
 ```console
-$ development/build
+$ development/build-image
 ...
 
 Build successful.
 
 Run image with
-  podman run --rm --publish 127.0.0.1:8000:8000 localhost/lumi-docs:latest
+  podman run --rm --publish 127.0.0.1:8000:8000 --name lumi-docs localhost/lumi-docs:latest
 
 Access site at
   http://127.0.0.1:8000/
 ```
 
-Once running, point your web browser to the address shown.
+Once running, point your web browser to the address shown. To stop and remove the
+container, activate the terminal and press CTRL+C. Or with `podman kill lumi-docs`
+from another terminal window/tab/split.

@@ -71,11 +71,12 @@ docker_build() {
              ./
 }
 
-
-declare -r IMAGE_TAG=localhost/lumi-docs:latest \
+declare -r IMAGE_NAME=lumi-docs \
            HOST_IP=127.0.0.1
 declare -ri HOST_PORT=8000 \
             CONT_PORT=8000
+
+declare -r full_name="localhost/${IMAGE_NAME}:latest"
 
 ${client}_build Containerfile.builder \
            "$BUILDER_ARG_FILE" \
@@ -83,15 +84,16 @@ ${client}_build Containerfile.builder \
 && \
 ${client}_build Containerfile \
                 "$ARG_FILE" \
-                "$IMAGE_TAG" \
+                "$full_name" \
 && \
 echo -e '\nBuild successful.'
-printf '\nRun image with\n  %s run --rm --publish %s:%i:%i %s\n' \
+printf '\nRun image with\n  %s run --rm --publish %s:%i:%i --name %s %s\n' \
        $client \
        $HOST_IP \
        $HOST_PORT \
        $CONT_PORT \
-       $IMAGE_TAG
+       $IMAGE_NAME \
+       $full_name
 printf '\nAccess site at\n  http://%s:%i/\n' \
        $HOST_IP \
        $HOST_PORT
