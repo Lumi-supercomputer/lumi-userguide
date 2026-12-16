@@ -112,6 +112,10 @@
     font-weight: 400;
   }
 
+  a>.twemoji {
+    vertical-align: sub;
+  }
+
   .grid.cards {
     >ul, >ol {
       >li {
