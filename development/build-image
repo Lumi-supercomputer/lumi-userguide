@@ -65,9 +65,9 @@ docker_build() {
     mapfile -t build_args < "$arg_file"
     readonly build_args
 
-    docker build --file "$containerfile" \
-                 "${build_args[@]/#/--build-arg }" \
-                 --tag "$tag" \
+    docker build --file="$containerfile" \
+                 "${build_args[@]/#/--build-arg=}" \
+                 --tag="$tag" \
              ./
 }
 
