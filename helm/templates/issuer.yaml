@@ -1,0 +1,20 @@
+{{- if include "lumi-docs.useCustomHost" . }}
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: {{ include "lumi-docs.acmeIssuerName" . }}
+  labels:
+{{ include "lumi-docs.labels" . | indent 4 }}
+spec:
+  acme:
+{{- with .Values.acme.email }}
+    email: {{ . }}
+{{- end }}
+    server: {{ .Values.acme.server | required "acme.server not provided!" }}
+    privateKeySecretRef:
+      name: {{ include "lumi-docs.acmeAccountKeySecretName" . }}
+    solvers:
+      - http01:
+          ingress:
+            ingressClassName: openshift-default
+{{- end }}
