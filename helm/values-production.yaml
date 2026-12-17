@@ -1,0 +1,10 @@
+# Production overrides for values.yaml:
+#
+#   helm install lumi-docs helm/ -f helm/values-production.yaml
+
+environment: production
+siteUrl: https://docs.lumi-supercomputer.eu/
+replicaCount: 2
+acme:
+  issuerName: letsencrypt
+  server: https://acme-v02.api.letsencrypt.org/directory
