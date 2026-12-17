@@ -41,7 +41,7 @@ LATU is for users who want to build and automate ML workflows and focus on their
 
 Whether you are building your first automated pipeline or running complex, resource-intensive workloads, the service provides tools to simplify and automate the work around your models.
 
-!!! success "No HPC expertise required"
+!!! success "No LUMI login needed"
 
     With Kubeflow and the `remote` runtime, you can use LUMI's HPC resources directly from your Kubeflow notebooks and pipelines.
 
