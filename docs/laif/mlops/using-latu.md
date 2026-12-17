@@ -27,7 +27,7 @@ Create the LUMI-O keys at [auth.lumidata.eu][lumi-o-auth] for the LUMI project. 
 
 !!! warning "Secrets are shared within the Kubeflow project"
 
-    Kubernetes Secrets belong to the Kubeflow project, so other members can technically read yours. Only use your own credential Secret or `lumi-robot`.
+    Members of a Kubeflow project can open each other's workspaces, and code in a workspace has the same rights in the project as a member: it can, for example, read every member's credential Secret and `lumi-robot`. Add to a project only people you trust with your LUMI keys, and run jobs only with your own credential Secret or `lumi-robot`.
 
 Without the helpers, create a credential Secret with these keys:
 
