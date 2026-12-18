@@ -21,7 +21,10 @@ A Kubeflow project needs a few Kubernetes Secrets. One project member creates th
 
 Every Kubeflow project has its own MLflow, which starts once `mlflow-server-secret` exists. MLflow stores its artifacts in LUMI-O. Notebooks and LUMI jobs send artifacts through the MLflow server, so they never need these keys.
 
-A credential Secret (`lumi-robot` or `lumi-<you>`) is what a LUMI job runs with. Its name must start with `lumi-`. A job with `lumi-robot` runs on LUMI as the project's robot account, which gets new FirecREST tokens itself. FirecREST needs the robot account's username and password; CSC sends the password by SMS. The SSH keys mentioned on the robot account page are not needed. With `lumi-robot`, you don't need a FirecREST token of your own. To run jobs as yourself, get a personal FirecREST token at [my.csc.fi][firecrest-token] and add it to `lumi-<you>`. It expires every 24 hours: add or renew it with `credentials.update_token()`.
+A credential Secret is what a LUMI job runs with. Its name must start with `lumi-`.
+
+- **`lumi-robot` (recommended):** the job runs on LUMI as the project's robot account, which gets new FirecREST tokens itself, so you need no token of your own. FirecREST needs the robot account's username and password; CSC sends the password by SMS. The SSH keys mentioned on the robot account page are not needed.
+- **`lumi-<you>`:** to run jobs as yourself, get a personal FirecREST token at [my.csc.fi][firecrest-token] and add it to `lumi-<you>`. It expires every 24 hours: add or renew it with `credentials.update_token()`.
 
 Create the LUMI-O keys at [auth.lumidata.eu][lumi-o-auth] for the LUMI project. LUMI-O keys belong to the project, so every member's keys reach the same buckets. Use a separate key pair for `lumi-robot` and for MLflow, so that they can be renewed without touching anyone's own keys. The keys expire after the period you choose when you create them, and you can extend it while they are still valid (see [LUMI-O access and authentication](../../storage/lumio/auth-lumidata-eu.md)).
 

@@ -49,7 +49,9 @@ Whether you are building your first automated pipeline or running complex, resou
 
 ## Getting started
 
-Getting started with LATU only requires a few steps.
+**New here?** Follow the [LATU tutorial][mlops-tutorial]. Its README lists what you need and guides you through the setup step by step. [Using LATU in your own work](using-latu.md) is the reference once you know the basics.
+
+In short:
 
 1. **Make sure** you have an active LUMI project with access to LUMI, LUMI-K, and LUMI-O. We strongly recommend a [robot account][robot-account] for the LUMI project: without one, every user needs a personal FirecREST token that expires every 24 hours.
 2. **Log in** to CSC's [Kubeflow][kf-env]. Create a Kubeflow project for your work in **Projects → + New Project**, and a workspace (your JupyterLab) in **Workspaces → Create workspace**. The README of the [LATU tutorial][mlops-tutorial] lists workspace settings that work for it.
