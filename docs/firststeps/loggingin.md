@@ -53,6 +53,15 @@ matches one of these.
 | RSA        | `SHA256:ypbqdMWtk9ZdXEROkeEpv+3PCEXWjPLGI79IXGHe9ac`     |
 | ECDSA      | `SHA256:hY4mnRCYb8bRchTnVcFo7SqoHHHEsUh9Ym38F4sHN1Y`     |
 
+
+!!! Info
+    During maintenance breaks you may see a warning that the host key fingerprint has changed. This happens while the login node is rebooting and before the administrators put back the regular host keys or a warning that the system is still under maintenance. If you see this kind of warning, you will not be able to log in yet, even if you would accept the unknown key, which you should NOT do. _NEVER accept an unknown key fingerprint_. If there has been an announced maintenance, wait for the user communication that the login nodes are available again. However, this kind of warning can also occur momentarily when a single login node is being rebooted after issues with it (if it appears too quickly in the lumi.csc.fi host, or if you asked for this particluar login node). The warning will disappear once that login node is brought back available.
+
+    Be aware that this kind of warning can also mean that someone may have hacked your computer or the network between you and LUMI, and redirect traffic to another server to try to steal information from you. Therefore you should NEVER accept an unknown host key.
+
+
+
+
 ## Troubleshooting
 
 If you have trouble connecting to LUMI, you can run the SSH client with verbose
