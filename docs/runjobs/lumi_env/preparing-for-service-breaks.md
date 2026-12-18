@@ -76,6 +76,13 @@ internet during these windows may fail or hang indefinitely.
 
 * If external connections are unavoidable, implement strict connection timeouts and error recovery in your scripts.
 
+
+### Read-only sftp access
+
+LUMI has a read-only sftp service at sftp.lumi.csc.fi that still can be used during most of the periods that the system is offline for security fixes. This service is always available during regular operations but then of course you can also just use sftp to lumi.csc.fi which has read and write access. It will be mostly available when the system is closed for applying security patches though this cannot be guaranteed as the security issue may even affect this minimal service. When the system is closed for updates, users should not count on the read-only sftp service running as not only does the service also need to be updated, but the Lustre filesystems are usually also updated in that period and hence not available. Even if the read-only sftp service is available during a system update, it may be closed without prior warning and transfers may not finish correctly.
+
+It still remains essential that users transfer all important data to their home system as quickly as possible after the data is generated, not only because even read-only access to the data will not always be available during maintenance, but also because there is no data backup on LUMI.
+
 ## Maintenance and system status
 
 HPC maintenance is typically performed during standard office hours.
