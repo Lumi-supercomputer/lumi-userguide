@@ -128,7 +128,9 @@ nav:
           - Module environment: runjobs/lumi_env/Lmod_modules.md
           - Software stacks: runjobs/lumi_env/softwarestacks.md
           - Daily management: runjobs/lumi_env/dailymanagement.md
-          - Preparing for service breaks: runjobs/lumi_env/preparing-for-service-breaks.md
+          - Service breaks:
+              - Preparing for service breaks: runjobs/lumi_env/preparing-for-service-breaks.md
+              - Accessing files on LUMI during service breaks: runjobs/lumi_env/fallback.md
           - Data storage options: storage/index.md
           - Jobs and data privacy: runjobs/lumi_env/privacy-on-system.md
           - Billing policy: runjobs/lumi_env/billing.md
