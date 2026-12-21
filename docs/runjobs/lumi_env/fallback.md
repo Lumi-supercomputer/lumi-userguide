@@ -90,5 +90,5 @@ on your local computer:
 scp -r <username>@sftp.lumi.csc.fi:/scratch/project_4001234/run1 .
 ```
 
-See [Copying files using scp](/firststeps/movingdata.md#copying-files-with-scp) for more on using `scp`. Note that only
+See [Copying files using scp](/firststeps/movingdata/index.html#copying-files-with-scp) for more on using `scp`. Note that only
 downloads work with `sftp.lumi.csc.fi`.
