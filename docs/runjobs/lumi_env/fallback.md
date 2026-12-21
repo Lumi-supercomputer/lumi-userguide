@@ -4,8 +4,11 @@ The **read-only** SFTP service at `sftp.lumi.csc.fi` can be used during most of 
 
 It still remains essential that users transfer all important data to their home system as quickly as possible after the data is generated, not only because even read-only access to the data will not always be available during maintenance, but also because there is no data backup on LUMI.
 
-You log in with your LUMI username, SSH key or SSH certificate, in the same way
-as you log in to the lumi login nodes.
+You log in with your LUMI username, SSH key or SSH certificate, in the same way as you log in to the lumi login nodes.
+
+The SFTP server supports **Read-only** access via the `sftp` and `scp` and `rclone` commands.
+
+**Note:** `rsync` will not work with `sftp.lumi.csc.fi`. 
 
 ## Using sftp interactively
 
